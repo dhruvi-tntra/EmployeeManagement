@@ -1,0 +1,12 @@
+<%= form_with model: @user, local: true do |f| %>
+  <% [:name, :phone, :address, :email, :designation].each do |field| %>
+    <%= f.label field %><br>
+    <%= f.text_field field %>
+
+    <% if @user.errors[field].any? %>
+      <div style="color: red;"><%= @user.errors[field].join(", ") %></div>
+    <% end %>
+    <br><br>
+  <% end %>
+  <%= f.submit 'Submit' %>
+<% end %>

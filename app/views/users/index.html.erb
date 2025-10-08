@@ -1,0 +1,42 @@
+<h1>Users#index</h1>
+<p>Find me in app/views/users/index.html.erb</p>
+<table>
+  <thead>
+    <tr>
+      <td>Sr. No</td>
+      <td>Employee ID</td>
+      <td>Name</td>
+      <td>Email</td>
+      <td>Phone</td>
+      <td>Designation</td>
+      <td>Address</td>
+      <td>Show</td>
+      <td>Edit</td>
+      <td>Destroy</td>
+    </tr>
+  </thead>
+    <tbody>
+      <%= link_to 'ADD NEW', new_user_path %>
+      <% @users.each do |user| %>
+        <tr>
+            <td><%= user.id %></td>
+            <td><%= user.employee_id %></td>
+            <td><%= user.name %></td>
+            <td><%= user.email %></td>
+            <td><%= user.phone %></td>
+            <td><%= user.designation %></td>
+            <td><%= user.address %></td>
+            <td><%= link_to 'Show', user_path(user) %></td>
+            <td><%= link_to 'Edit', edit_user_path(user) %></td>
+            <td><%= link_to 'Delete', user_path(user), data: {
+                turbo_method: :delete,
+                turbo_confirmation: 'Are you sure?'
+            }%></td>
+        </tr>
+      <% end %>
+    </tbody>
+</table>
+
+<div class="pagination">
+  <%= will_paginate @users %>
+</div>
