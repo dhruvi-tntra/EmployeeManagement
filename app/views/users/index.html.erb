@@ -4,7 +4,7 @@
   <thead>
     <tr>
       <td>Sr. No</td>
-      
+      <td>Employee ID</td>
       <td>Name</td>
       <td>Email</td>
       <td>Phone</td>
@@ -20,7 +20,7 @@
       <% @users.each do |user| %>
         <tr>
             <td><%= user.id %></td>
-            
+            <td><%= user.employee_id %></td>
             <td><%= user.name %></td>
             <td><%= user.email %></td>
             <td><%= user.phone %></td>
